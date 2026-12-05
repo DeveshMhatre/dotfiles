@@ -176,6 +176,12 @@ in {
     };
   };
 
+  services = {
+    syncthing = {
+      enable = true;
+    };
+  };
+
   xdg.configFile =
     builtins.mapAttrs (name: subpath: {
       source = create_symlink "${dotfiles}/.config/${subpath}";
@@ -189,7 +195,7 @@ in {
     unzip
     thunar
     nwjs
-    brave
+    chromium
     koreader
     vlc
 
@@ -245,6 +251,9 @@ in {
 
     # Unstable Packages
     pi-coding-agent
+
+    # Propreitary
+    bitwarden-desktop
   ];
 
   home.pointerCursor = {
