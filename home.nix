@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   pkgs,
   ...
 }: let
@@ -51,9 +52,43 @@ in {
     ssh = {
       enable = true;
       enableDefaultConfig = false;
-      includes = [
-        "~/.ssh/config.local"
-      ];
+
+      extraOptionOverrides = {
+        IdentityAgent = "~/.bitwarden-ssh-agent.sock";
+      };
+
+      settings = {
+        "DeveshMhatre" = {
+          HostName = "github.com";
+          User = "git";
+          IdentityFile = "~/.ssh/id_rsa.pub";
+          IdentitiesOnly = "yes";
+        };
+
+        "Pi" = {
+          HostName = "192.168.68.115";
+          User = "dietpi";
+          Port = 23456;
+          IdentityFile = "~/.ssh/id_rsa_pi.pub";
+          IdentitiesOnly = "yes";
+        };
+
+        "Oldie" = {
+          HostName = "192.168.68.116";
+          User = "dietpi";
+          Port = 23456;
+          IdentityFile = "~/.ssh/id_rsa_pi.pub";
+          IdentitiesOnly = "yes";
+        };
+
+        "Devesh" = {
+          HostName = "192.168.68.116";
+          User = "git";
+          Port = 2222;
+          IdentityFile = "~/.ssh/id_rsa_pi.pub";
+          IdentitiesOnly = "yes";
+        };
+      };
     };
 
     bash = {

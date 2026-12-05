@@ -26,14 +26,14 @@
   } @ inputs: {
     nixosConfigurations = {
       itnava = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
         specialArgs = {inherit inputs;};
         modules = [
+          {nixpkgs.hostPlatform = "x86_64-linux";}
           ({pkgs, ...}: {
             nixpkgs.overlays = [
               (final: prev: {
                 unstable = import nixpkgs-unstable {
-                  system = prev.system;
+                  inherit (prev.stdenv.hostPlatform) system;
                   config.allowUnfree = true;
                 };
                 pi-coding-agent = final.unstable.pi-coding-agent;
