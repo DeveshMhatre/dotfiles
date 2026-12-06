@@ -15,6 +15,7 @@ vim.lsp.enable({
 	"gopls",
 	"lua_ls",
 	"nixd",
+	"oxfmt",
 	"rubocop",
 	"ruby_lsp",
 	"rust_analyzer",

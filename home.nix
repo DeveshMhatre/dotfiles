@@ -267,6 +267,7 @@ in {
     lua-language-server
     nixd
     nodejs
+    oxfmt
     rustup
     stylua
     vscode-css-languageserver
